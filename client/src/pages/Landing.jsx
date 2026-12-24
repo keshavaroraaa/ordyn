@@ -146,9 +146,6 @@ export default function Landing() {
             </svg>
           </h1>
           <p>Plan projects, hand off tasks and meet your team in one place.</p>
-          <a href="#handoff">
-            Try the demo <ArrowDown />
-          </a>
         </div>
         <div className="flight-foot">
           <span>Ordyn &nbsp; // &nbsp; Team workspace</span>
