@@ -218,9 +218,10 @@ export default function Landing() {
         <span>004 / Google Meet</span>
         <h2>Meet on the board.</h2>
         <p>
-          Sign in with Google or email to organize projects and assign tasks.
-          Connect Google Meet separately to create a call from a project. Your
-          workspace gets a Join button and a short agenda from open tasks.
+          Ordyn uses your Google name, verified email and account ID to sign you in.
+          You can also register with email and password. Connect Google Meet
+          separately to let Ordyn create a meeting and share its link with your
+          workspace. You can disconnect Google from the meeting panel anytime.
         </p>
       </section>
       <footer className="row">

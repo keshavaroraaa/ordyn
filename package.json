@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "dev": "concurrently -k \"node --watch server/local.js\" \"vite client\"",
-    "build": "vite build client",
+    "build": "vite build client && node scripts/public-pages.mjs",
     "test": "node --test tests/*.test.js",
     "lint": "eslint client/src server tests api",
     "format": "prettier --write client/src server api tests",
