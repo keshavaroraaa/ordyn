@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordyn · Product screenshots</title>
+<style>
+*{box-sizing:border-box}body{background:#10141c;color:white;font:15px system-ui;margin:0 auto;width:min(94%,1440px);padding:26px 0}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:24px;letter-spacing:-1px;margin:0 auto 0 0}select,button{font:inherit;padding:10px 15px;border-radius:22px;border:1px solid #434955;color:white;background:#1a202b;cursor:pointer}button[aria-pressed=true]{background:#badaff;color:#131824}p{color:#adb8c7}img{max-width:100%;display:block;margin:20px auto;border-radius:12px}
+</style>
+<header><h1>Ordyn</h1><select aria-label="Screen" id="screen"></select><nav aria-label="Viewport"><button data-width="1440">Desktop</button><button data-width="820">Tablet</button><button data-width="390">Mobile</button></nav></header>
+<p>Local Chrome screenshots with sample projects and accounts.</p>
+<img id="view" alt="Dashboard">
+<script>
+const pages={home:'Home',demo:'Handoff demo',cover:'Cover Plan',dashboard:'Dashboard',board:'Kanban board',meeting:'Project meeting',drawer:'Task details',projects:'Projects',tasks:'My Tasks',team:'Team',assistant:'AI Assistant',settings:'Profile & settings',login:'Sign in',register:'Registration',missing:'404'}
+const picker=document.querySelector('select'),picture=document.querySelector('img')
+for(const [file,title] of Object.entries(pages))picker.add(new Option(title,file))
+let width='1440'
+function show(){
+ picture.src='screens/'+picker.value+width+'.png'
+ picture.alt=pages[picker.value]+' at '+width+'px'
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.width===width))
+}
+picker.onchange=show
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{width=b.dataset.width;show()})
+show()
+</script></html>

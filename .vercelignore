@@ -1,0 +1,12 @@
+.env*
+.check/
+forma-2/
+*.zip
+docs/
+tests/
+*.md
+*.log
+*.key
+*.pem
+client_secret*.json
+credentials.json

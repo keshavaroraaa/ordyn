@@ -1,0 +1,17 @@
+{
+  "name": "ordyn-client",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "react-router-dom": "^7",
+    "@tanstack/react-query": "^5",
+    "lucide-react": "^0.540.0",
+    "recharts": "^3",
+    "react-is": "^19",
+    "@dnd-kit/core": "^6",
+    "@fontsource-variable/inter": "^5",
+    "tailwindcss": "^4"
+  }
+}

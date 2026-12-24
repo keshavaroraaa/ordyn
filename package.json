@@ -1,0 +1,27 @@
+{
+  "name": "ordyn",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"node --watch server/local.js\" \"vite client\"",
+    "build": "vite build client",
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint client/src server tests api",
+    "format": "prettier --write client/src server api tests",
+    "seed": "node server/seed.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9",
+    "vite": "^7",
+    "eslint": "^9",
+    "eslint-plugin-react": "^7",
+    "prettier": "^3",
+    "globals": "^16",
+    "@eslint/js": "^9",
+    "@tailwindcss/vite": "^4"
+  }
+}
