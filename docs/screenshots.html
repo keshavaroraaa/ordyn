@@ -8,7 +8,7 @@
 <p>Local Chrome screenshots with sample projects and accounts.</p>
 <img id="view" alt="Dashboard">
 <script>
-const pages={home:'Home',demo:'Handoff demo',cover:'Cover Plan',dashboard:'Dashboard',board:'Kanban board',meeting:'Project meeting',drawer:'Task details',projects:'Projects',tasks:'My Tasks',team:'Team',assistant:'AI Assistant',settings:'Profile & settings',login:'Sign in',register:'Registration',missing:'404'}
+const pages={home:'Home',demo:'Handoff demo',cover:'Handoff',dashboard:'Dashboard',board:'Kanban board',meeting:'Project meeting',drawer:'Task details',projects:'Projects',tasks:'My Tasks',team:'Team',assistant:'AI Assistant',settings:'Profile & settings',login:'Sign in',register:'Registration',missing:'404'}
 const picker=document.querySelector('select'),picture=document.querySelector('img')
 for(const [file,title] of Object.entries(pages))picker.add(new Option(title,file))
 let width='1440'

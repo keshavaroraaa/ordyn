@@ -5,13 +5,11 @@ import {
   ArrowDown,
   ArrowUpRight,
   ArrowLeftRight,
-  Columns3,
-  Sparkles,
 } from "lucide-react";
 import { Logo, statuses, priorities, Modal } from "../components/ui";
-import CoverPlan from "../components/CoverPlan";
+import Handoff from "../components/Handoff";
 import { dayFromNow } from "../services/coverage";
-import Particles from "../components/Orbit";
+
 import { Board } from "../components/Board";
 const members = ["Keshav", "James Lee", "Elena Park", "Noah Finn"].map(
   (name, i) => ({ user: { name, _id: String(i) } }),
@@ -101,57 +99,70 @@ export default function Landing() {
   }
   return (
     <div className="landing">
-      <nav className="island">
-        <Logo />
-        <div className="row">
-          <a href="#cover">Cover Plan</a>
-          <a className="board-link" href="#product">
-            Board
-          </a>
-          <Link to="/login">Sign in</Link>
+      <section className="horizon">
+        <picture aria-hidden="true">
+          <source media="(max-width: 700px)" srcSet="/horizon-small.webp" />
+          <img
+            src="/horizon.webp"
+            fetchPriority="high"
+            alt=""
+            width="1672"
+            height="940"
+          />
+        </picture>
+        <div className="coordinates" aria-hidden="true">
+          <i />
+          <i />
         </div>
-        <Link className="start" to="/register">
-          Get started <ArrowUpRight />
-        </Link>
-      </nav>
-      <section className="intro">
-        <Particles />
-        <div className="pitch">
-          <h1>
-            Keep work moving
-            <br />
-            when someone’s
-            <br />
-            away.
-          </h1>
-          <p>
-            Plan projects together. When a teammate steps away,
-            <br className="wide-break" /> see what’s due and who can take it on.
-          </p>
-          <a href="#cover" className="start">
-            Try Cover Plan <ArrowRight />
-          </a>
-        </div>
-        <div className="strip">
-          <a href="#cover">
-            <ArrowLeftRight />
-            Cover Plan
+        <nav className="flight" aria-label="Main navigation">
+          <Link to="/" aria-label="Ordyn home">
+            <img src="/ordyn.svg" alt="" />
+          </Link>
+          <div aria-hidden="true" />
+          <a href="#handoff">
+            <small>001</small>Handoff
           </a>
           <a href="#product">
-            <Columns3 />
-            Team boards
+            <small>002</small>Board
           </a>
-          <a href="#assistant">
-            <Sparkles />
-            AI planning
+          <Link to="/login">
+            <small>003</small>Sign in
+          </Link>
+          <Link to="/register">
+            <small>004</small>Get started <ArrowUpRight />
+          </Link>
+        </nav>
+        <div className="pitch">
+          <h1>
+            <span className="sr-only">Ordyn</span>
+            <svg
+              viewBox="0 0 536 56"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="7"
+              aria-hidden="true"
+            >
+              <path d="M4 4H84V52H4Z M117 55V4H195V29H117 M165 29L196 53 M228 4H290L307 20V36L290 52H228Z M336 2L375 30L414 2 M375 30V56 M449 55V4H454L526 52H532V1" />
+            </svg>
+          </h1>
+          <p>Plan projects, hand off tasks and meet your team in one place.</p>
+          <a href="#handoff">
+            Try the demo <ArrowDown />
+          </a>
+        </div>
+        <div className="flight-foot">
+          <span>Ordyn &nbsp; // &nbsp; Team workspace</span>
+          <a href="#product">
+            Explore the board <ArrowDown />
           </a>
         </div>
       </section>
-      <section id="cover" className="chapter">
+      <section id="handoff" className="chapter">
+        {" "}
         <div className="chapter-intro">
-          <span>01 / Cover Plan</span>
+          <span>001 / Handoff</span>
           <h2>
-            Who can cover
+            Who can step in
             <br />
             for {who}?
           </h2>
@@ -167,9 +178,9 @@ export default function Landing() {
         <div className="lab">
           <div className="lab-title">
             <ArrowLeftRight />
-            Cover Plan <small>Interactive demo</small>
+            Handoff <small>Interactive demo</small>
           </div>
-          <CoverPlan
+          <Handoff
             key={version}
             user={members[0].user}
             members={members}
@@ -183,17 +194,17 @@ export default function Landing() {
       </section>
       <section id="product">
         <div className="center-title">
-          <span>02 / Team board</span>
+          <span>002 / Team board</span>
           <h2>One board. Clear owners.</h2>
           <p>
             Drag a task or open it to update its status. Every change updates
-            the cover plan above.
+            the handoff above.
           </p>
         </div>
         <Preview reset={reset} tasks={tasks} setTasks={setTasks} />
       </section>
       <section id="assistant" className="center-title">
-        <span>03 / AI planning</span>
+        <span>003 / AI planning</span>
         <h2>Start with a brief.</h2>
         <p>
           Turn an idea into editable tasks, summarize progress and review
@@ -204,18 +215,20 @@ export default function Landing() {
         </Link>
       </section>
       <section className="center-title">
-        <span>04 / Google Meet</span>
+        <span>004 / Google Meet</span>
         <h2>Meet on the board.</h2>
-        <p>Sign in with Google or email to organize projects and assign tasks.
-        Connect Google Meet separately to create a call from a project.
-        Your workspace gets a Join button and a short agenda from open tasks.</p>
+        <p>
+          Sign in with Google or email to organize projects and assign tasks.
+          Connect Google Meet separately to create a call from a project. Your
+          workspace gets a Join button and a short agenda from open tasks.
+        </p>
       </section>
       <footer className="row">
         <Logo />
-        <Link className="ml-auto" to="/privacy">Privacy policy</Link>
-        <Link to="/login">
-          Sign in
+        <Link className="ml-auto" to="/privacy">
+          Privacy policy
         </Link>
+        <Link to="/login">Sign in</Link>
       </footer>
     </div>
   );

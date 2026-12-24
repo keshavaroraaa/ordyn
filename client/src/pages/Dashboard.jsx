@@ -1,4 +1,4 @@
-import CoverPlan from "../components/CoverPlan";
+import Handoff from "../components/Handoff";
 import { Modal } from "../components/ui";
 import { useState } from "react";
 import { ArrowLeftRight } from "lucide-react";
@@ -50,7 +50,7 @@ export default function Dashboard(ctx) {
         <div className="cover-actions row flex-wrap">
           <button className="primary" onClick={() => setCover(true)}>
             <ArrowLeftRight />
-            Cover Plan
+            Handoff
           </button>
           {admin ? (
             <button className="primary" onClick={() => edit()}>
@@ -66,8 +66,8 @@ export default function Dashboard(ctx) {
         <img src="/companion.svg" alt="" />
       </section>
       {cover && (
-        <Modal title="Cover Plan" close={() => setCover(false)}>
-          <CoverPlan {...ctx} />
+        <Modal title="Handoff" close={() => setCover(false)}>
+          <Handoff {...ctx} />
         </Modal>
       )}{" "}
       <div className="overview">

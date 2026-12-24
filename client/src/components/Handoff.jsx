@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Copy, Check, RotateCcw } from "lucide-react";
 import { Avatar, Field, date } from "./ui";
 import { dayFromNow, planCoverage } from "../services/coverage";
-export default function CoverPlan({
+export default function Handoff({
   user,
   members,
   tasks,

@@ -2,17 +2,17 @@
 
 [Open Ordyn](https://ordyn-three.vercel.app) · [![Checks](https://github.com/keshavaroraaa/ordyn/actions/workflows/checks.yml/badge.svg)](https://github.com/keshavaroraaa/ordyn/actions/workflows/checks.yml) · [Local setup](HOW_TO_RUN_LOCALLY.md) · [Deploy](HOW_TO_DEPLOY_ONLINE.md)
 
-Ordyn brings a team’s tasks, project boards and Google Meet calls into one workspace. When someone is away, **Cover Plan** finds deadlines at risk and suggests who can take over. Try it on the homepage without an account.
+Ordyn brings a team’s tasks, project boards and Google Meet calls into one workspace. When someone is away, **Handoff** finds deadlines at risk and suggests who can take over. Try it on the homepage without an account.
 
-![Ordyn landing page with a moving field of dots](docs/screens/home1440.png)
+![Ordyn landing page with a violet lunar horizon](docs/screens/home1440.png)
 
-## Cover Plan
+## Handoff
 
 Choose a teammate and the last day they will be away. Review open tasks due by that date, including overdue work. Exclude unavailable people and adjust suggestions. Copying the proposed handoff leaves the board unchanged. Confirm each assignment to save it through the existing task API.
 
 Suggestions prioritize fewer same-day deadlines, fewer open tasks and previous work on the project. The preview counts each proposed assignment before calculating the next one. Counts cannot measure hours, skills or actual availability. Dates use UTC. No Groq key is needed for handoffs.
 
-![Cover Plan](docs/screens/cover1440.png)
+![Handoff](docs/screens/cover1440.png)
 
 ## Project meetings
 
