@@ -50,7 +50,7 @@ router.post(path + "/connect", available, async ({ params, user }, res) => {
   const state = random(),
     browser = random(),
     verifier = random();
-  const url = consentUrl(state, verifier);
+  const url = consentUrl(state, verifier, res.locals.googleRedirect);
   await GoogleRequest.create({
     _id: requestKey(state, browser),
     user: user.id,
@@ -83,7 +83,12 @@ router.post("/google/complete", async ({ user, body, cookies: jar }, res) => {
   });
   check(request, 400, "Invalid or expired Google authorization. Start again.");
   res.clearCookie("google_flow", cookies);
-  await connectGoogle(user.id, code, request.verifier);
+  await connectGoogle(
+    user.id,
+    code,
+    request.verifier,
+    res.locals.googleRedirect,
+  );
   res.json({ space: request.space, project: request.project });
 });
 router.delete("/google", async ({ user }, res) => {

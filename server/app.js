@@ -13,14 +13,25 @@ app.use(
   async (req, res, next) => {
     res.set("Cache-Control", "no-store");
     if (req.method !== "GET") {
-      const origin = process.env.CLIENT_URL || "http://localhost:5173";
+      const configured = process.env.CLIENT_URL || "http://localhost:5173";
+      const production = [
+        "https://ordyn.keshavarora.xyz",
+        "https://ordyn-three.vercel.app",
+      ];
+      const origin =
+        process.env.VERCEL_ENV === "production" &&
+        production.includes(configured)
+          ? production.find((url) => url === "https://" + req.get("host"))
+          : configured;
       check(
-        req.get("origin") === origin &&
+        origin &&
+          req.get("origin") === origin &&
           req.get("x-ordyn") === "1" &&
           req.is("application/json"),
         403,
         "Invalid request origin or headers.",
       );
+      res.locals.googleRedirect = origin + "/google/callback";
     }
     await connect();
     next();
@@ -41,10 +52,8 @@ app.use((error, req, res, _next) => {
       .json({ error: "Email or invitation already exists." });
   if (error.type === "entity.parse.failed" || error.type === "entity.too.large")
     return res.status(400).json({ error: "Invalid request body." });
-  res
-    .status(error.status || 500)
-    .json({
-      error: error.status ? error.message : "Request failed. Please try again.",
-    });
+  res.status(error.status || 500).json({
+    error: error.status ? error.message : "Request failed. Please try again.",
+  });
 });
 export default app;

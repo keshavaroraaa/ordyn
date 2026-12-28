@@ -20,7 +20,7 @@ import { check, email } from "../utils/validation.js";
 const router = Router();
 const random = () => randomBytes(32).toString("base64url");
 const hash = (s) => createHash("sha256").update(s).digest("base64url");
-const redirect = () => process.env.CLIENT_URL + "/google/callback";
+
 const verifier = new OAuth2Client();
 router.post("/identity/:action", async (req, res) => {
   check(
@@ -47,7 +47,7 @@ router.post("/identity/:action", async (req, res) => {
     });
     const params = new URLSearchParams({
       client_id: process.env.GOOGLE_CLIENT_ID,
-      redirect_uri: redirect(),
+      redirect_uri: res.locals.googleRedirect,
       response_type: "code",
       scope: "openid email profile",
       prompt: "select_account",
@@ -77,7 +77,7 @@ router.post("/identity/:action", async (req, res) => {
     grant_type: "authorization_code",
     code,
     code_verifier: flow.verifier,
-    redirect_uri: redirect(),
+    redirect_uri: res.locals.googleRedirect,
   });
   check(ok && data?.id_token, 401, "Google sign-in failed. Please try again.");
   const ticket = await verifier

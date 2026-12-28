@@ -30,14 +30,11 @@ function client() {
     client_secret: process.env.GOOGLE_CLIENT_SECRET,
   };
 }
-function callback() {
-  return process.env.CLIENT_URL + "/google/callback";
-}
 
-export function consentUrl(state, verifier) {
+export function consentUrl(state, verifier, redirectUri) {
   const params = new URLSearchParams({
     client_id: client().client_id,
-    redirect_uri: callback(),
+    redirect_uri: redirectUri,
     scope,
     response_type: "code",
     access_type: "offline",
@@ -105,12 +102,12 @@ export function tokens(params) {
     new URLSearchParams({ ...client(), ...params }),
   );
 }
-export async function connectGoogle(userId, code, verifier) {
+export async function connectGoogle(userId, code, verifier, redirectUri) {
   const { ok, data } = await tokens({
     grant_type: "authorization_code",
     code,
     code_verifier: verifier,
-    redirect_uri: callback(),
+    redirect_uri: redirectUri,
   });
   check(
     ok && data?.refresh_token && data.scope?.split(" ").includes(scope),
